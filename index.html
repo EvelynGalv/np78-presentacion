@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NP78 × Marca — presentación</title>
+<meta name="claude:search" content="Presentación animada a pantalla completa para una propuesta de patrocinio de automovilismo. La portada abre con una estela tipo Morph y las diapositivas cambian con franjas inclinadas que barren la pantalla con bordes verdes. Tiene controles para pausar, repetir y pasar a la diapositiva anterior o siguiente.">
+<style>
+@font-face{font-family:'Bebas Neue';font-weight:400;font-display:swap;src:url(assets/fonts/bebas-neue-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:200;font-display:swap;src:url(assets/fonts/montserrat-latin-200-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:200;font-style:italic;font-display:swap;src:url(assets/fonts/montserrat-latin-200-italic.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(assets/fonts/montserrat-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:dark;--y:#00db61;--g:#4d4d4d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#0a0a0a;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#cam{position:absolute;inset:0}
+.slide{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.slide.on{visibility:visible}
+.abs{position:absolute}
+canvas.full{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+#fx{z-index:3}
+.foot{left:38px;top:1030px;font:700 20px/1 "Helvetica Neue",Arial,sans-serif;display:flex;align-items:center;gap:37px}
+.foot i{display:block;width:793px;height:1px;background:#fff;transform-origin:0 50%}
+.foot span:last-child{font-weight:400;font-size:24px}
+/* slides 3–31: fondo + líneas de texto recortadas de una capa transparente */
+.gen .bg,.gen .st,.gen .gr{position:absolute;background-size:1920px 1080px;background-repeat:no-repeat}
+.gen .bg{inset:0}
+.gen .st{top:0;height:1080px}
+.gen .ln{position:absolute}
+.gen .ln.t{overflow:hidden}
+.gen .ln i{position:absolute;inset:0;background-size:1920px 1080px;background-repeat:no-repeat}
+.gen.typeC{background:#000}
+/* franjas verdes de la transición (como en nico-pino-experience) */
+#fr{position:absolute;inset:0;pointer-events:none;z-index:3;visibility:hidden;overflow:hidden}
+#fr i{position:absolute;left:0;background:#00db61;transform-origin:0;will-change:transform}
+/* diagrama de círculos (slide 5) */
+.gen .dgs{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+.gen .dgb{position:absolute;background:#000}
+.orb{transform-box:view-box;animation:orb var(--d) linear infinite}
+.orb.rev{animation-direction:reverse}
+@keyframes orb{to{transform:rotate(360deg)}}
+/* placeholder de logo de la marca */
+.logo-ph{display:grid;place-items:center;border:2px dashed #ffffffd9;background:#ffffff1a;font:400 92px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:1px;color:#fff}
+</style>
+<div id="stage"><div id="cam">
+
+ <!-- ===== SLIDE 1 · Portada (placeholder gris) ===== -->
+ <style>
+ #s1{background:#0a0a0a}
+ .grad-t{left:0;top:0;width:1920px;height:405px;background:linear-gradient(#000c,#0000)}
+ .grad-b{left:0;bottom:0;width:1920px;height:394px;background:linear-gradient(#0000,#000d)}
+ .streak{position:absolute;height:2px;background:linear-gradient(90deg,#fff0,#fffc);border-radius:2px;will-change:transform}
+ </style>
+ <section class="slide on" id="s1">
+  <canvas class="full" id="cv" aria-hidden="true"></canvas>
+  <div id="streaks"></div>
+  <div class="abs grad-t"></div>
+  <div class="abs grad-b"></div>
+  <img class="abs" id="lg1" src="assets/logo-nicopino.png" alt="nico·pino" style="left:79px;top:91px;width:317px">
+  <div class="abs logo-ph" id="lg2" style="left:1180px;top:98px;width:675px;height:168px">LOGO</div>
+  <div class="abs foot"><span>2026</span><i></i><span>1</span></div>
+ </section>
+
+ <!-- ===== SLIDE 2 · Invitación ===== -->
+ <style>
+ #s2{background:#050505}
+ #s2 .bg{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;transform-origin:70% 60%}
+ #s2 h1{position:absolute;left:94px;top:26px;margin:0;font:400 160px/1.2 "Bebas Neue",Impact,sans-serif;letter-spacing:.5px;overflow:hidden;padding-right:20px}
+ #s2 h1 span{display:inline-block}
+ #s2 .txt{position:absolute;left:94px;font:200 40px/56.6px Montserrat,Arial,sans-serif;letter-spacing:-.1px}
+ #s2 .ln{display:block;white-space:nowrap}
+ #s2 b{font-weight:600}
+ #s2 .tag{position:absolute;left:94px;top:700px;font:italic 200 33px/1.4 Montserrat,Arial,sans-serif;color:#00db61;white-space:nowrap}
+ #s2 .rule{left:1239px;top:39px;width:578px;height:1px;background:#fff;transform-origin:100% 50%}
+ </style>
+ <section class="slide" id="s2">
+  <img class="bg" src="assets/s2-bg.jpg" alt="Auto de Fórmula verde frente a una bandera de Chile en una carpa de boxes">
+  <h1><span>Invitación</span></h1>
+  <p class="txt" style="top:247px;margin:0">
+   <span class="ln">Sé protagonista del proceso y vive la experiencia de</span>
+   <span class="ln">acompañar a un talento chileno (<b>latino e hispano</b>) en</span>
+   <span class="ln">su camino hacia las ligas más importantes del mundo.</span>
+  </p>
+  <p class="txt" style="top:443px;margin:0">
+   <span class="ln">Formando parte del proyecto, inspirando a futuras</span>
+   <span class="ln">generaciones de niños, jóvenes, líderes,</span>
+   <span class="ln">emprendedores, innovadores y deportistas al</span>
+   <span class="ln">empujar los límites de lo posible.</span>
+  </p>
+  <p class="tag" style="margin:0">Asegurando un éxito beneficioso con un enfoque a la medida</p>
+  <div class="abs foot"><span>2026</span><i></i><span>2</span></div>
+ </section>
+
+ <div id="fr" aria-hidden="true"></div>
+ <canvas class="full" id="fx" aria-hidden="true"></canvas>
+</div></div>
+
+<style>
+#ctrl{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;align-items:center;padding:6px;border-radius:999px;background:#111d;border:1px solid #fff2;transition:opacity .4s;z-index:5}
+#ctrl.hide{opacity:0;pointer-events:none}
+#ctrl button{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+#ctrl button:hover{background:#fff2}#ctrl button:focus-visible{outline:2px solid var(--y)}
+#ctrl button:disabled{opacity:.3;cursor:default;background:transparent}
+#ctrl svg{width:22px;height:22px;fill:currentColor}
+#num{font:600 13px/1 system-ui,sans-serif;padding:0 10px;opacity:.8;font-variant-numeric:tabular-nums}
+#rot{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);padding:10px 16px;border-radius:999px;background:#111e;border:1px solid #fff2;font:500 14px/1.3 system-ui,sans-serif;color:#fff;text-align:center;opacity:0;pointer-events:none;transition:opacity .5s;z-index:6;width:max-content;max-width:90vw}
+#rot.show{opacity:1}
+</style>
+<nav id="ctrl" aria-label="Controles de la presentación">
+ <button id="bPrev" aria-label="Diapositiva anterior"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
+ <button id="bPlay" aria-label="Pausar"><svg viewBox="0 0 24 24"><path id="icoPlay" d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg></button>
+ <button id="bNext" aria-label="Diapositiva siguiente"><svg viewBox="0 0 24 24"><path d="M8.6 18.6 10 20l8-8-8-8-1.4 1.4 6.6 6.6z"/></svg></button>
+ <span id="num">1 / 31</span>
+ <button id="bRe" aria-label="Repetir animación"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
+ <button id="bFull" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path id="icoFull" d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></button>
+</nav>
+<div id="rot">Gira el teléfono para ver la presentación más grande</div>
+
+<script src="assets/deck-data.js"></script>
+<script src="assets/gsap.min.js"></script>
+<script>
+{
+/* ===== CONFIG ===== */
+const CAR_SRC='';   // slide 1: vacío = placeholder gris. Para usar foto: 'assets/auto.jpg'
+
+/* ===== Escala 1920×1080 y lienzos ===== */
+const stage=document.getElementById('stage');
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const fx=document.getElementById('fx'),fctx=fx.getContext('2d');
+let K=1;
+const fit=()=>{
+  const s=Math.min(innerWidth/1920,innerHeight/1080);
+  stage.style.transform=`scale(${s}) translate(-50%,-50%)`;
+  const px=Math.round(1920*s*Math.min(devicePixelRatio||1,2));
+  for(const c of[cv,fx])if(c.width!==px){c.width=px;c.height=Math.round(px*1080/1920)}
+  K=cv.width/1920;renderAll();
+};
+/* ===== Slides 3–31: se construyen desde assets/deck-data.js ===== */
+const GEN=window.DECK||[];
+const cam=document.getElementById('cam');
+for(const c of GEN){
+  const sec=document.createElement('section');
+  sec.className=`slide gen type${c.type}`;sec.id='s'+c.n;
+  const bgUrl=`assets/s${c.n}-bg.jpg`,tx=`assets/s${c.n}-tx.png`;
+  let h='';
+  if(c.strips){const w=1920/c.strips;for(let i=0;i<c.strips;i++)h+=`<div class="st" style="left:${i*w}px;width:${w+1}px;background-image:url(${bgUrl});background-position:${-i*w}px 0"></div>`}
+  else h+=`<div class="bg" style="background-image:url(${c.base||bgUrl})"></div>`;
+  if(c.dg){   // diagrama: círculos, puntos que orbitan y cajas negras de las palabras
+    const [cx,cy]=c.dg.c,col=c.dg.col;
+    let svg=`<svg class="dgs" viewBox="0 0 1920 1080" aria-hidden="true"><g transform="rotate(-90 ${cx} ${cy})">`;
+    c.dg.r.forEach((r,i)=>svg+=`<circle class="dgc" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="2"/>`);
+    svg+='</g>';
+    const SP=[15,23,34];
+    c.dg.r.forEach((r,i)=>{
+      svg+=`<g class="orb${i%2?' rev':''}" style="--d:${SP[i]}s;transform-origin:${cx}px ${cy}px">`;
+      [0,1,2,3].forEach(k=>{const a=(-90-(i%2?-1:1)*k*5)*Math.PI/180;
+        svg+=`<circle cx="${(cx+r*Math.cos(a)).toFixed(1)}" cy="${(cy+r*Math.sin(a)).toFixed(1)}" r="${[5,4,3,2][k]}" fill="#00db61" opacity="${[1,.55,.3,.15][k]}"/>`});
+      svg+='</g>';
+    });
+    h+=svg+'</svg>';
+    c.dg.boxes.forEach(([x0,y0,x1,y1],i)=>h+=`<div class="dgb" data-b="${i}" style="left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px"></div>`);
+  }
+  for(const [x,y,w,hh] of c.grow||[])h+=`<div class="gr" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;background-image:url(${bgUrl});background-position:${-x}px ${-y}px"></div>`;
+  for(const [x,y,w,hh,size,role] of c.lines){
+    const dg=/^[wL]\d:/.test(role);
+    h+=`<div class="ln ${dg?'dg':role}" ${dg?`data-r="${role}"`:''} data-s="${size}" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px"><i style="background-image:url(${tx});background-position:${-x}px ${-y}px"></i></div>`;
+  }
+  sec.innerHTML=h;c.el=sec;c.urls=[c.base||bgUrl,tx].concat(c.base?[bgUrl]:[]);
+  cam.insertBefore(sec,document.getElementById('fx'));
+}
+const slides=[...document.querySelectorAll('.slide')];
+
+/* Precarga de imágenes: una slide entra solo cuando sus imágenes están listas */
+const cache={};
+const IMG={};
+const load=u=>cache[u]||(cache[u]=new Promise(r=>{const im=new Image();im.onload=()=>{IMG[u]=im;r(im)};im.onerror=()=>r(im);im.src=u}));
+const readyFor=n=>Promise.all((n>=2?GEN[n-2].urls:n===1?['assets/s2-bg.jpg']:[]).map(load));
+const preloadAll=()=>GEN.reduce((p,c)=>p.then(()=>Promise.all(c.urls.map(load))),Promise.resolve());
+
+/* ================================================================
+   SLIDE 1 · estela tipo Morph
+   ================================================================ */
+const CY=700;
+const W={ax:2100,h:0,R:2060,kx:.82,ky:0};
+const C={x:520,s:1.12,b:38},F={a:0},E={a:1};
+const img=new Image();let ready=false;
+function drawCar(dx){ctx.save();ctx.translate(960+C.x+dx,540);ctx.scale(C.s,C.s);ctx.drawImage(img,-960,-542,1920,1084);ctx.restore()}
+const geo=()=>{const {ax,h,R,kx,ky}=W;return{ax,R,t:CY-h,b:CY+h,c:ax+(R-ax)*kx,ct:CY-h*ky,cb:CY+h*ky}};
+function renderS1(){
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(K,0,0,K,0,0);
+  if(F.a>0){ctx.globalAlpha=F.a;ready?drawCar(0):(ctx.fillStyle='#4d4d4d',ctx.fillRect(0,0,1920,1080));ctx.globalAlpha=1}
+  if(W.h>0){
+    const g=geo();
+    ctx.save();ctx.beginPath();ctx.moveTo(g.ax,CY);ctx.quadraticCurveTo(g.c,g.ct,g.R,g.t);ctx.lineTo(g.R,g.b);ctx.quadraticCurveTo(g.c,g.cb,g.ax,CY);ctx.closePath();ctx.clip();
+    ctx.fillStyle='#4d4d4d';ctx.fillRect(0,0,1920,1080);
+    if(ready){drawCar(0);if(C.b>1){ctx.globalAlpha=.28;for(const k of[1,2,3,4])drawCar(k*C.b/2.2);ctx.globalAlpha=1}}
+    ctx.restore();
+    if(E.a>0){ctx.globalAlpha=E.a;ctx.strokeStyle='#00db61';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(g.R,g.t);ctx.quadraticCurveTo(g.c,g.ct,g.ax,CY);ctx.quadraticCurveTo(g.c,g.cb,g.R,g.b);ctx.stroke();ctx.globalAlpha=1}
+  }
+}
+const sk=document.getElementById('streaks');
+sk.innerHTML=Array.from({length:9},(_,i)=>`<div class="streak" style="top:${180+i*85+(i%2)*30}px;left:1920px;width:${260+(i*137)%420}px"></div>`).join('');
+const streaks=[...sk.children];
+
+function introS1(T){
+  Object.assign(W,{ax:2100,h:0,R:2060,kx:.82,ky:0});Object.assign(C,{x:520,s:1.12,b:38});F.a=0;E.a=1;
+  gsap.set(streaks,{x:0});
+  gsap.set(['#s1 .grad-t','#s1 .grad-b','#lg1','#lg2','#s1 .foot span'],{opacity:0});
+  gsap.set('#lg1',{x:-80});gsap.set('#lg2',{x:80});gsap.set('#s1 .foot i',{scaleX:0});gsap.set('#cam',{x:0,y:0});
+  T.to(streaks,{x:-2600,duration:.8,ease:'power2.in',stagger:{each:.05,from:'random'}},0)
+   .to(W,{ax:330,h:430,duration:1.5,ease:'expo.out'},.4)
+   .to(C,{x:0,duration:1.7,ease:'expo.out'},.4)
+   .to(C,{b:0,duration:1.4,ease:'power2.out'},.5)
+   .to(C,{s:1,duration:1.6,ease:'power3.out'},.4)
+   .to('#cam',{keyframes:{x:[0,-9,7,-4,2,0],y:[0,3,-2,1,0,0]},duration:.36,ease:'none'},1.3)
+   .to(W,{ax:-600,h:1600,kx:0,ky:1,duration:1.5,ease:'power2.inOut'},1.9)
+   .to(E,{a:0,duration:.4},3.0)
+   .set(F,{a:1},3.45)
+   .to(['#s1 .grad-t','#s1 .grad-b'],{opacity:1,duration:.7},2.6)
+   .to('#lg1',{opacity:1,x:0,duration:.8,ease:'power3.out'},2.8)
+   .to('#lg2',{opacity:1,x:0,duration:.8,ease:'power3.out'},2.95)
+   .to('#s1 .foot i',{scaleX:1,duration:.9,ease:'power2.inOut'},3.0)
+   .to('#s1 .foot span',{opacity:1,duration:.4,stagger:.1},3.2);
+}
+
+/* ================================================================
+   SLIDE 2 · Invitación
+   ================================================================ */
+function introS2(T,at=0){
+  const s='#s2 ';
+  gsap.set(s+'.bg',{scale:1.14,x:90});
+  gsap.set(s+'h1 span',{yPercent:105,skewX:-14});
+  gsap.set(s+'.ln',{opacity:0,x:-50});
+  gsap.set(s+'.tag',{clipPath:'inset(0 100% 0 0)'});
+  gsap.set(s+'.foot i',{scaleX:0});gsap.set(s+'.foot span',{opacity:0});
+  T.to(s+'.bg',{scale:1,x:0,duration:2.2,ease:'expo.out'},at)
+   .to(s+'h1 span',{yPercent:0,skewX:0,duration:.9,ease:'power4.out'},at+.35)
+   .to(s+'.ln',{opacity:1,x:0,duration:.7,ease:'power3.out',stagger:.07},at+.6)
+   .to(s+'.tag',{clipPath:'inset(0 0% 0 0)',duration:.9,ease:'power2.inOut'},at+1.25)
+   .to(s+'.foot i',{scaleX:1,duration:.9,ease:'power2.inOut'},at+.9)
+   .to(s+'.foot span',{opacity:1,duration:.4,stagger:.1},at+1.1);
+}
+
+/* ================================================================
+   EFECTOS EN EL LIENZO SUPERIOR (fx)
+   ================================================================ */
+const ease2=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const rnd=i=>Math.abs(Math.sin(i*12.9898+.7)*43758.5453%1);
+
+/* --- B · líneas de velocidad (rastro de auto) ---
+   Cada franja de la slide nueva entra arrastrada por una línea con punta
+   redonda y cola afinada. Variantes:
+     ang  = dirección del movimiento en grados (0 →, 180 ←, -90 ↑, 90 ↓, diagonales)
+     mode = 'one' (todas desde un lado, forma de flecha) · 'alt' (franjas cruzadas
+            desde lados opuestos) · 'mid' (se abren desde el centro hacia ambos lados) */
+const WP={p:0,on:false,to:null,bands:[],ang:0,mode:'one',U:960,V:540,img:null,bgEl:null};
+const mk=document.createElement('canvas'),mctx=mk.getContext('2d');   // máscara del borde difuminado
+const FEATHER=170;
+function bgOf(n){   // imagen de fondo de la slide n y el elemento que la anima
+  if(n===0)return{img:null,el:null};
+  if(n===1)return{img:IMG['assets/s2-bg.jpg'],el:document.querySelector('#s2 .bg')};
+  const c=GEN[n-2];return{img:IMG[c.base||`assets/s${c.n}-bg.jpg`],el:c.el.querySelector('.bg')};
+}
+function makeBands(v){
+  const th=v.ang*Math.PI/180,c=Math.abs(Math.cos(th)),s=Math.abs(Math.sin(th));
+  WP.ang=th;WP.mode=v.mode||'one';WP.U=960*c+540*s;WP.V=960*s+540*c;
+  const N=v.n||24,mid=(N-1)/2,bh=2*WP.V/N,out=[];
+  for(let i=0;i<N;i++){
+    const r=rnd(i+(v.seed||0)),r2=rnd(i+40+(v.seed||0));
+    const d=(WP.mode==='alt'?.18:.3)*Math.abs(i-mid)/mid+r*.08;   // centro adelante = forma de flecha
+    out.push({v0:-WP.V+i*bh,v1:-WP.V+(i+1)*bh,d,back:WP.mode==='alt'&&i%2===1,
+      lines:[{y:-WP.V+i*bh+bh*.5,L:420+r2*520,t:7+r2*9,lead:0},
+             {y:-WP.V+i*bh+bh*(.18+r2*.2),L:220+r2*300,t:3+r2*3,lead:60+r2*140}]});
+  }
+  return out;
+}
+const prog=b=>ease2(Math.min(1,Math.max(0,WP.p*1.45-b.d)));
+function span(b){   // tramo [a,b] revelado de la franja, en el eje del movimiento
+  const U=WP.U,e=prog(b),run=2*U+1100;
+  if(WP.mode==='mid'){const w=e*(U+700);return[-w,w]}
+  if(b.back)return[U+120-e*run,U+200];
+  return[-U-200,-U-120+e*run];
+}
+function streak(X,y,L,t,s){   // línea afinada en el eje del movimiento, punta redonda en X
+  const T0=X-s*L,r=t/2,gr=fctx.createLinearGradient(T0,0,X,0);
+  gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(1,'#fff');
+  fctx.fillStyle=gr;fctx.beginPath();fctx.moveTo(T0,y);fctx.lineTo(X-s*r,y-r);fctx.arc(X-s*r,y,r,-Math.PI/2,Math.PI/2,s<0);fctx.lineTo(T0,y);fctx.fill();
+}
+function drawWipe(){
+  const th=WP.ang,co=Math.cos(th),si=Math.sin(th),U=WP.U;
+  const P=(u,v)=>`${(960+u*co-v*si).toFixed(1)}px ${(540+u*si+v*co).toFixed(1)}px`;
+  const L=[],R=[];
+  for(const b of WP.bands){
+    let [a,c]=span(b);a=Math.max(-U,Math.min(U,a));c=Math.max(-U,Math.min(U,c));if(c<a)c=a;
+    L.push(P(a,b.v0),P(a,b.v1));R.unshift(P(c,b.v0),P(c,b.v1));
+  }
+  // R se arma al revés para cerrar el contorno sin cruzarse
+  const Rr=[];for(let i=0;i<R.length;i+=2)Rr.push(R[i+1],R[i]);
+  WP.to.style.clipPath=`polygon(${L.concat(Rr).join(',')})`;
+  drawFeather(th);
+  fctx.save();fctx.translate(960,540);fctx.rotate(th);
+  for(const b of WP.bands){
+    const [a,c]=span(b);
+    for(const ln of b.lines){
+      if(WP.mode==='mid'||!b.back){const X=c+ln.lead;if(X>-U-60&&X-ln.L<U+60)streak(X,ln.y,ln.L,ln.t,1)}
+      if(WP.mode==='mid'||b.back){const X=a-ln.lead;if(X<U+60&&X+ln.L>-U-60)streak(X,ln.y,ln.L,ln.t,-1)}
+    }
+  }
+  fctx.restore();
+}
+function drawFeather(th){
+  // franja difuminada por delante del corte de cada banda: la slide nueva aparece sin bordes duros
+  if(mk.width!==fx.width){mk.width=fx.width;mk.height=fx.height}
+  mctx.globalCompositeOperation='source-over';mctx.setTransform(1,0,0,1,0,0);mctx.clearRect(0,0,mk.width,mk.height);
+  mctx.setTransform(K,0,0,K,0,0);mctx.translate(960,540);mctx.rotate(th);
+  const U=WP.U;
+  const zone=(x0,x1,v0,v1)=>{const g=mctx.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');mctx.fillStyle=g;mctx.fillRect(Math.min(x0,x1),v0,Math.abs(x1-x0),v1-v0+.6)};
+  for(const b of WP.bands){
+    const [a,c]=span(b);
+    if((WP.mode==='mid'||!b.back)&&c<U&&c>-U-FEATHER)zone(c,c+FEATHER,b.v0,b.v1);
+    if((WP.mode==='mid'||b.back)&&a>-U&&a<U+FEATHER)zone(a,a-FEATHER,b.v0,b.v1);
+  }
+  mctx.globalCompositeOperation='source-in';mctx.setTransform(K,0,0,K,0,0);
+  if(WP.img){
+    const el=WP.bgEl;
+    if(el){const s=gsap.getProperty(el,'scale'),x=gsap.getProperty(el,'x'),y=gsap.getProperty(el,'y'),o=getComputedStyle(el).transformOrigin.split(' ').map(parseFloat);
+      mctx.translate(o[0]+x,o[1]+y);mctx.scale(s,s);mctx.translate(-o[0],-o[1])}
+    mctx.drawImage(WP.img,0,0,1920,1080);
+  }else{mctx.fillStyle='#4d4d4d';mctx.fillRect(0,0,1920,1080)}
+  mctx.globalCompositeOperation='source-over';
+  fctx.save();fctx.setTransform(1,0,0,1,0,0);fctx.drawImage(mk,0,0);fctx.restore();
+}
+function wipe(T,fromEl,toEl,v,at=0){
+  const th=v.ang*Math.PI/180,push=(v.mode||'one')==='one';
+  T.call(()=>{WP.on=true;WP.to=toEl;WP.bands=makeBands(v);const bg=bgOf(slides.indexOf(toEl));WP.img=bg.img;WP.bgEl=bg.el;toEl.classList.add('on');toEl.style.zIndex=2;fromEl.style.zIndex=1},null,at)
+   .fromTo(WP,{p:0},{p:1,duration:1.35,ease:'none'},at)
+   .fromTo(fromEl,{x:0,y:0,scale:1,opacity:1},push?{x:-140*Math.cos(th),y:-140*Math.sin(th),opacity:.5,duration:1.2,ease:'power2.in'}:{scale:.94,opacity:.5,duration:1.2,ease:'power2.in'},at+.05)
+   .call(()=>{WP.on=false;toEl.style.clipPath='';done(fromEl,toEl)},null,at+1.36);
+}
+
+/* --- TRANSICIÓN DE FRANJAS (la misma del sitio nico-pino-experience) ---
+   La slide que se va se corta en franjas horizontales de borde inclinado (20°) que
+   barren hacia la izquierda, escalonadas (las de abajo primero). En el borde de
+   varias va una franja verde; algunas se adelantan sueltas. La siguiente ya está
+   debajo. Filas: [alto (fracción de pantalla), retraso, franjas verdes [[desfase, ancho]]]. */
+const PRESETS=[
+  // A · la del sitio
+  [[.11,.3,[[0,.22]]],[.07,.36,[]],[.15,.22,[[0,.34],[-.3,.07]]],[.09,.28,[[0,.12]]],
+   [.13,.14,[[0,.26]]],[.06,.2,[]],[.16,.06,[[0,.3],[-.27,.1]]],[.08,.12,[[0,.16]]],[.15,0,[[0,.24]]]],
+  // B · menos franjas, más anchas
+  [[.18,.26,[[0,.3]]],[.1,.32,[[0,.14],[-.25,.06]]],[.22,.14,[[0,.38]]],[.14,.2,[]],
+   [.2,0,[[0,.22],[-.32,.08]]],[.16,.07,[[0,.18]]]],
+  // C · muchas franjas finas
+  [[.07,.33,[[0,.18]]],[.1,.27,[]],[.06,.36,[[0,.1],[-.22,.05]]],[.12,.22,[[0,.28]]],[.08,.25,[]],
+   [.09,.16,[[0,.2]]],[.05,.19,[[0,.08]]],[.11,.1,[[0,.3],[-.3,.06]]],[.08,.13,[]],[.07,.04,[[0,.14]]],
+   [.1,.07,[[0,.22]]],[.07,0,[[0,.12]]]]
+];
+const KK=Math.tan(20*Math.PI/180);
+const frBox=document.getElementById('fr');
+const FR={p:0,on:false,from:null,dir:1,rows:null,span:1,pieces:[]};
+const pio=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;   // power2.inOut
+function frSetup(rows){
+  frBox.innerHTML='';FR.rows=rows;FR.span=1-Math.max(...rows.map(f=>f[1]));
+  FR.pieces=rows.map(([,,sl])=>sl.map(()=>frBox.appendChild(document.createElement('i'))));
+}
+function drawFranjas(){
+  const W=1920,V=1080,dir=FR.dir,X=x=>dir>0?x:W-x;
+  let y=0;const pts=[`${X(0)}px 0px`];
+  FR.rows.forEach(([h,d,sl],i)=>{
+    const hp=h*V,q=pio(Math.min(1,Math.max(0,(FR.p-d)/FR.span))),m=KK*hp/2;
+    const ini=W+m+Math.max(0,...sl.map(([o])=>-o))*W+2,fin=-Math.max(0,...sl.map(([o,w])=>o+w))*W-m-2;
+    const e=ini+(fin-ini)*q;
+    pts.push(`${X(e+m).toFixed(1)}px ${y.toFixed(1)}px`,`${X(e-m).toFixed(1)}px ${(y+hp).toFixed(1)}px`);
+    sl.forEach(([o,w],j)=>{const el=FR.pieces[i][j],ww=w*W,left=dir>0?e+o*W:W-(e+o*W)-ww;
+      el.style.top=y+'px';el.style.height=(hp+1)+'px';el.style.width=ww+'px';
+      el.style.transform=`translate3d(${left.toFixed(1)}px,0,0) skewX(${dir>0?-20:20}deg)`});
+    y+=hp;
+  });
+  pts.push(`${parseFloat(pts.at(-1))}px 300%`,`${X(0)}px 300%`);
+  FR.from.style.clipPath=`polygon(${pts.join(',')})`;
+}
+function franjas(T,fromEl,toEl,dir,preset,at=0){
+  T.call(()=>{frSetup(PRESETS[preset%PRESETS.length]);Object.assign(FR,{on:true,dir,from:fromEl,p:0});
+      toEl.classList.add('on');toEl.style.zIndex=1;fromEl.style.zIndex=2;frBox.style.visibility='visible'},null,at)
+   .fromTo(FR,{p:0},{p:1,duration:1.5,ease:'none'},at)
+   .call(()=>{FR.on=false;fromEl.style.clipPath='';frBox.style.visibility='hidden';done(fromEl,toEl)},null,at+1.51);
+}
+
+/* --- C/E · líneas radiales (convergen al centro o salen desde él) --- */
+const RZ={p:0,on:false,inward:false,a:1};
+const RAYS=Array.from({length:46},(_,i)=>({ang:i/46*Math.PI*2+rnd(i)*.12,off:rnd(i+9)*500,L:160+rnd(i+3)*380,t:2+rnd(i+5)*6}));
+function drawRays(){
+  const cx=960,cy=540,p=RZ.inward?ease2(RZ.p):1-(1-RZ.p)**3;
+  fctx.globalAlpha=RZ.a;fctx.fillStyle='#fff';
+  for(const r of RAYS){
+    const head=RZ.inward?(1500+r.off)*(1-p)+40:120+r.off*.3+p*(1500+r.off);
+    const tail=RZ.inward?head+r.L:Math.max(60,head-r.L);
+    const c=Math.cos(r.ang),s=Math.sin(r.ang),nx=-s*r.t/2,ny=c*r.t/2;
+    const hx=cx+c*head,hy=cy+s*head,tx=cx+c*tail,ty=cy+s*tail;
+    const gr=fctx.createLinearGradient(tx,ty,hx,hy);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(1,'#fff');
+    fctx.fillStyle=gr;fctx.beginPath();fctx.moveTo(tx,ty);fctx.lineTo(hx+nx,hy+ny);fctx.lineTo(hx-nx,hy-ny);fctx.closePath();fctx.fill();
+  }
+  fctx.globalAlpha=1;
+}
+const FXB={a:0};   // velo negro (impacto de título)
+
+/* --- A · estela tipo Morph sobre otra slide (cierre) --- */
+const WK={on:false,img:null,ax:2100,h:0,R:2060,kx:.82,ky:0,e:1};
+function drawWake(){
+  const {ax,h,R,kx,ky}=WK,c=ax+(R-ax)*kx,cy=700,t=cy-h,b=cy+h,ct=cy-h*ky,cb=cy+h*ky;
+  fctx.save();fctx.beginPath();fctx.moveTo(ax,cy);fctx.quadraticCurveTo(c,ct,R,t);fctx.lineTo(R,b);fctx.quadraticCurveTo(c,cb,ax,cy);fctx.closePath();fctx.clip();
+  WK.img?fctx.drawImage(WK.img,0,0,1920,1080):(fctx.fillStyle='#4d4d4d',fctx.fillRect(0,0,1920,1080));
+  fctx.restore();
+  if(WK.e>0){fctx.globalAlpha=WK.e;fctx.strokeStyle='#00db61';fctx.lineWidth=4;fctx.lineCap='round';fctx.beginPath();fctx.moveTo(R,t);fctx.quadraticCurveTo(c,ct,ax,cy);fctx.quadraticCurveTo(c,cb,R,b);fctx.stroke();fctx.globalAlpha=1}
+}
+
+function renderFx(){
+  fctx.setTransform(1,0,0,1,0,0);fctx.clearRect(0,0,fx.width,fx.height);
+  fctx.setTransform(K,0,0,K,0,0);
+  if(FXB.a>0){fctx.globalAlpha=FXB.a;fctx.fillStyle='#000';fctx.fillRect(0,0,1920,1080);fctx.globalAlpha=1}
+  if(RZ.on)drawRays();
+  if(WP.on)drawWipe();
+  if(WK.on)drawWake();
+  if(FR.on)drawFranjas();
+}
+
+/* ================================================================
+   ENTRADA DE CONTENIDO · slides 3–31
+   ================================================================ */
+function introGen(c){return(T,at=0)=>{
+  const el=c.el,q=s=>[...el.querySelectorAll(s)];
+  const ttl=q('.ln.t'),body=q('.ln:not(.t):not(.dg)'),pop=c.pop?body.filter(l=>+l.dataset.s>=c.pop):[];
+  const rest=body.filter(l=>!pop.includes(l)),spread=c.spread||.7;
+  gsap.set(el,{scale:1,opacity:1,x:0});
+  // fondo
+  if(c.type==='D'){   // columnas que se acomodan en altura, alternadas
+    const st=q('.st');st.forEach((s,i)=>gsap.set(s,{yPercent:i%2?7:-7,opacity:1}));
+    T.to(st,{yPercent:0,duration:1.6,ease:'power3.out',stagger:.06},at);
+  }else{
+    const bg=el.querySelector('.bg');
+    if(c.type==='C'){gsap.set(bg,{opacity:0,scale:1.08});T.to(bg,{opacity:1,scale:1,duration:1.2,ease:'power2.out'},at+.45)}
+    else{gsap.set(bg,{scale:c.type==='E'?1.12:1.06});T.to(bg,{scale:1,duration:1.8,ease:'power2.out'},at)}   // se asienta desde un leve acercamiento
+  }
+  // título
+  const t0=at+.25;
+  if(c.type==='C'){
+    ttl.forEach(l=>l.style.overflow='visible');
+    gsap.set(ttl,{scale:1.9,opacity:0});
+    T.to(ttl,{scale:1,opacity:1,duration:.38,ease:'power4.in',stagger:.06},at+.05)
+     .to('#cam',{keyframes:{x:[0,-12,9,-5,2,0],y:[0,4,-3,1,0,0]},duration:.34,ease:'none'},at+.43);
+  }else if(ttl.length){
+    gsap.set(ttl.map(l=>l.firstChild),{yPercent:110,skewX:-12});
+    T.to(ttl.map(l=>l.firstChild),{yPercent:0,skewX:0,duration:.9,ease:'power4.out',stagger:.08},t0);
+  }
+  // resto del texto: cascada de arriba hacia abajo
+  gsap.set(rest,{opacity:0,x:-40});
+  rest.forEach(l=>{const y=parseFloat(l.style.top),x=parseFloat(l.style.left);
+    T.to(l,{opacity:1,x:0,duration:.6,ease:'power3.out'},t0+.3+(y/1080)*spread+(x/1920)*.15)});
+  // cifras que aparecen con rebote
+  if(pop.length){gsap.set(pop,{opacity:0,scale:.4});T.to(pop,{opacity:1,scale:1,duration:.7,ease:'back.out(2.2)',stagger:.12},t0+.6)}
+  // diagrama de círculos: cada círculo se dibuja y las palabras aparecen cuando el trazo pasa por ellas
+  if(c.dg){
+    const circ=q('.dgc'),boxes=q('.dgb'),words=q('.ln.dg'),orbs=q('.orb'),DUR=1.3;
+    const boxOf=l=>{const x=parseFloat(l.style.left)+parseFloat(l.style.width)/2,y=parseFloat(l.style.top)+parseFloat(l.style.height)/2;
+      return boxes.find(b=>{const bx=parseFloat(b.style.left),by=parseFloat(b.style.top);return x>=bx&&x<=bx+parseFloat(b.style.width)&&y>=by&&y<=by+parseFloat(b.style.height)})};
+    circ.forEach(ci=>{const L=2*Math.PI*ci.r.baseVal.value;gsap.set(ci,{strokeDasharray:L,strokeDashoffset:L})});
+    gsap.set(boxes,{opacity:0,scale:.6,transformOrigin:'50% 50%'});gsap.set(words,{opacity:0,scale:.6,transformOrigin:'50% 50%'});gsap.set(orbs,{opacity:0});
+    const ts=i=>t0+.35+i*.45;
+    circ.forEach((ci,i)=>T.to(ci,{strokeDashoffset:0,duration:DUR,ease:'power1.inOut'},ts(i)));
+    words.forEach(l=>{
+      const [kind,rest]=l.dataset.r.split(':'),ring=+kind[1],ang=+rest,b=boxOf(l);
+      const at2=kind[0]==='L'?ts(ring)+.15:ts(ring)+DUR*(ang/360)*.95;
+      const els=b?[b,l]:[l];
+      T.to(els,{opacity:1,scale:1,duration:.45,ease:'back.out(2.2)'},at2);
+    });
+    T.to(orbs,{opacity:1,duration:.8,stagger:.15},ts(2)+DUR);
+  }
+  // barras que crecen
+  const gr=q('.gr');
+  if(gr.length){gsap.set(gr,{clipPath:'inset(0 100% 0 0)'});T.to(gr,{clipPath:'inset(0 0% 0 0)',duration:1,ease:'power2.out',stagger:.1},t0+.5)}
+}}
+
+/* ================================================================
+   TIPOS DE ENTRADA (hacia adelante)
+   ================================================================ */
+function done(fromEl,toEl){fromEl.classList.remove('on');gsap.set(fromEl,{x:0,y:0,scale:1,opacity:1});fromEl.style.zIndex=toEl.style.zIndex=''}
+const show=(T,fromEl,toEl,at=0)=>T.call(()=>{toEl.classList.add('on');toEl.style.zIndex=2;fromEl.style.zIndex=1},null,at);
+const ENTRY={
+  B(T,f,t,n){wipe(T,f,t,VAR[n]||{ang:0});INTRO[n](T,.55)},
+  D(T,f,t,n){show(T,f,t);INTRO[n](T,0);T.call(()=>done(f,t),null,1.3)},
+  E(T,f,t,n){
+    show(T,f,t);INTRO[n](T,0);
+    T.set(RZ,{on:true,inward:false,p:0,a:1},0).to(RZ,{p:1,duration:.9,ease:'none'},0).to(RZ,{a:0,duration:.35},.55).set(RZ,{on:false},.95)
+     .call(()=>done(f,t),null,.6);
+  },
+  C(T,f,t,n){
+    T.set(RZ,{on:true,inward:true,p:0,a:1},0).to(RZ,{p:1,duration:.55,ease:'none'},0).set(RZ,{on:false},.56)
+     .fromTo(FXB,{a:0},{a:1,duration:.4,ease:'power2.in'},0).set(FXB,{a:0},.42);
+    show(T,f,t,.42);T.call(()=>done(f,t),null,.43);INTRO[n](T,.42);
+  },
+  A(T,f,t,n){
+    T.call(()=>{Object.assign(WK,{on:true,img:cache[`assets/s${n+1}-bg.jpg`]?WK.img:null,ax:2100,h:0,R:2060,kx:.82,ky:0,e:1})},null,0)
+     .to(WK,{ax:330,h:430,duration:1.5,ease:'expo.out'},.1)
+     .to('#cam',{keyframes:{x:[0,-9,7,-4,2,0],y:[0,3,-2,1,0,0]},duration:.36,ease:'none'},1.0)
+     .to(WK,{ax:-600,h:1600,kx:0,ky:1,duration:1.5,ease:'power2.inOut'},1.6)
+     .to(WK,{e:0,duration:.4},2.7);
+    show(T,f,t,3.15);T.call(()=>{WK.on=false;done(f,t)},null,3.16);
+    INTRO[n](T,3.0);
+  }
+};
+const TYPE=['','B',...GEN.map(c=>c.type)];
+let nT=0;   // contador para alternar la distribución de franjas
+const VAR=[null,{ang:0,mode:'one'},...GEN.map(c=>c.v||null)];   // variante de líneas por slide
+
+/* ================================================================
+   NAVEGACIÓN
+   ================================================================ */
+const INTRO=[introS1,introS2,...GEN.map(introGen)];
+let cur=0,T=null,busy=false,queued=null;
+function renderAll(){renderS1();renderFx()}
+const newT=()=>gsap.timeline({paused:true,onUpdate:renderAll,onComplete(){sync();if(queued!==null){const q=queued;queued=null;goTo(q)}}});
+
+function goTo(n){
+  if(n<0||n>=slides.length||n===cur||busy)return;
+  if(T&&T.progress()<1){queued=n;T.timeScale(5).play();return}   // acelera lo que queda y luego avanza
+  busy=true;
+  readyFor(n).then(imgs=>{
+    busy=false;
+    if(T)T.kill();
+    WK.img=n>=2?imgs[0]:null;
+    const dir=n>cur?1:-1,from=slides[cur],to=slides[n];
+    T=newT();
+    if(dir>0){franjas(T,from,to,1,nT++);INTRO[n](T,.3)}
+    else{const tmp=gsap.timeline({paused:true});INTRO[n](tmp,0);tmp.progress(1).kill();franjas(T,from,to,-1,nT++)}  // al volver: la slide ya armada, franjas en espejo
+    cur=n;updUI();T.play();sync();
+  });
+}
+function replay(){
+  if(T)T.progress(1).kill();
+  T=newT();INTRO[cur](T,0);
+  T.play();sync();
+}
+
+/* ===== Controles ===== */
+const bPlay=document.getElementById('bPlay'),ico=document.getElementById('icoPlay');
+const bPrev=document.getElementById('bPrev'),bNext=document.getElementById('bNext'),num=document.getElementById('num');
+const PAUSE='M7 5h3.5v14H7zm6.5 0H17v14h-3.5z',PLAY='M8 5v14l11-7z';
+function sync(){const p=!T||T.paused()||T.progress()===1;ico.setAttribute('d',p?PLAY:PAUSE);bPlay.setAttribute('aria-label',p?'Reproducir':'Pausar')}
+function updUI(){num.textContent=`${cur+1} / ${slides.length}`;bPrev.disabled=cur===0;bNext.disabled=cur===slides.length-1}
+const play=()=>{if(!T)return;if(T.progress()===1)replay();else{T.paused(!T.paused());sync()}};
+bPlay.onclick=play;
+document.getElementById('bRe').onclick=replay;
+bPrev.onclick=()=>goTo(cur-1);
+bNext.onclick=()=>goTo(cur+1);
+addEventListener('keydown',e=>{
+  if(e.key===' '){e.preventDefault();play()}
+  else if(e.key==='ArrowRight'||e.key==='PageDown')goTo(cur+1);
+  else if(e.key==='ArrowLeft'||e.key==='PageUp')goTo(cur-1);
+  else if(e.key==='r'||e.key==='R')replay();
+});
+const ctrl=document.getElementById('ctrl');let idle;
+const wake=()=>{ctrl.classList.remove('hide');clearTimeout(idle);idle=setTimeout(()=>ctrl.classList.add('hide'),2600)};
+['pointermove','pointerdown','keydown'].forEach(ev=>addEventListener(ev,wake));wake();
+addEventListener('resize',fit);fit();updUI();
+
+/* Pantalla completa (si el navegador lo permite) */
+const bFull=document.getElementById('bFull'),icoFull=document.getElementById('icoFull');
+const FULL_ON='M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z',FULL_OFF='M8 4h2v6H4V8h4zm6 0h2v4h4v2h-6zM4 14h6v6H8v-4H4zm10 0h6v2h-4v4h-2z';
+const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+bFull.onclick=async()=>{
+  try{
+    if(isFull())await(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    else await(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement);
+  }catch(e){bFull.disabled=true;bFull.title='Este navegador no permite pantalla completa aquí'}
+};
+document.addEventListener('fullscreenchange',()=>{icoFull.setAttribute('d',isFull()?FULL_OFF:FULL_ON);bFull.setAttribute('aria-label',isFull()?'Salir de pantalla completa':'Pantalla completa')});
+
+/* Clic en la diapositiva = siguiente (como en PowerPoint); en celular, deslizar */
+let sx=null,sy=null;
+stage.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+stage.addEventListener('pointerup',e=>{
+  if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(e.pointerType==='mouse'){if(Math.abs(dx)<8&&Math.abs(dy)<8)goTo(cur+1);return}
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)goTo(dx<0?cur+1:cur-1);
+});
+/* Aviso para girar el teléfono */
+const rot=document.getElementById('rot');
+const checkRot=()=>{const p=innerHeight>innerWidth&&innerWidth<820;rot.classList.toggle('show',p);if(p){clearTimeout(checkRot.t);checkRot.t=setTimeout(()=>rot.classList.remove('show'),4500)}};
+addEventListener('resize',checkRot);checkRot();
+
+/* ===== Arranque ===== */
+if(!CAR_SRC)document.querySelectorAll('#s1 .grad-t,#s1 .grad-b').forEach(e=>e.style.display='none');
+const start=()=>{T=newT();introS1(T);if(matchMedia('(prefers-reduced-motion:reduce)').matches)T.progress(1);else T.play();sync();preloadAll()};
+const fontsOk=Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1500))]);
+const fontsReady=Promise.race([new Promise(r=>setTimeout(r,2500)),Promise.all(['400 40px "Bebas Neue"','200 40px Montserrat','italic 200 40px Montserrat','600 40px Montserrat'].map(f=>document.fonts?document.fonts.load(f):0)).catch(()=>0)]);
+const imgOk=CAR_SRC?new Promise(r=>{img.onload=()=>{ready=true;r()};img.onerror=r;img.src=CAR_SRC}):Promise.resolve();
+Promise.all([fontsOk,fontsReady,imgOk]).then(start);
+window.__deck={get T(){return T},get cur(){return cur},goTo};
+}
+</script>
+</body>
+</html>
