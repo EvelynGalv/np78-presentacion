@@ -1,0 +1,2 @@
+Pon aquí las fotos de las slides grises (JPG horizontal, ideal 1920x1080, menos de 500 KB)
+y escribe su ruta en assets/config.js, por ejemplo: 3: "assets/fotos/slide-03.jpg"

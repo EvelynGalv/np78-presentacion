@@ -10,6 +10,8 @@
 @font-face{font-family:Montserrat;font-weight:200;font-display:swap;src:url(assets/fonts/montserrat-latin-200-normal.woff2) format('woff2')}
 @font-face{font-family:Montserrat;font-weight:200;font-style:italic;font-display:swap;src:url(assets/fonts/montserrat-latin-200-italic.woff2) format('woff2')}
 @font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(assets/fonts/montserrat-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:300;font-display:swap;src:url(assets/fonts/montserrat-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(assets/fonts/montserrat-latin-400-normal.woff2) format('woff2')}
 :root{color-scheme:dark;--y:#00db61;--g:#4d4d4d}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#fff}
@@ -33,7 +35,9 @@ canvas.full{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-ev
 .gen .bg{inset:0}
 .gen .st{top:0;height:1080px}
 .gen .ln{position:absolute}
-.gen .ln.t{overflow:hidden}
+.gen .ln.t{clip-path:inset(-4px -3000px -4px -3000px)}
+.gen .ln svg{position:absolute;left:0;top:0;overflow:visible}
+.gen .ln svg text{white-space:pre}
 .gen .ln i{position:absolute;inset:0;background-size:1920px 1080px;background-repeat:no-repeat}
 .gen.typeC{background:#000}
 /* franjas verdes de la transición (como en nico-pino-experience) */
@@ -47,6 +51,8 @@ canvas.full{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-ev
 @keyframes orb{to{transform:rotate(360deg)}}
 /* placeholder de logo de la marca */
 .logo-ph{display:grid;place-items:center;border:2px dashed #ffffffd9;background:#ffffff1a;font:400 92px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:1px;color:#fff}
+.logo-img{object-fit:contain;object-position:center}
+.logo-img.blanco{filter:brightness(0) invert(1)}
 </style>
 <div id="stage"><div id="cam">
 
@@ -122,12 +128,20 @@ canvas.full{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-ev
 </nav>
 <div id="rot">Gira el teléfono para ver la presentación más grande</div>
 
+<script src="assets/config.js"></script>
 <script src="assets/deck-data.js"></script>
 <script src="assets/gsap.min.js"></script>
 <script>
 {
 /* ===== CONFIG ===== */
-const CAR_SRC='';   // slide 1: vacío = placeholder gris. Para usar foto: 'assets/auto.jpg'
+const CFG=Object.assign({marca:'Marca',logo:'',logoEnBlanco:false,fotos:{},oscurecer:{general:.35}},window.CONFIG||{});
+const CAR_SRC=CFG.fotos[1]||'';   // slide 1: vacío = gris (se cambia en assets/config.js)
+const dimOf=n=>CFG.oscurecer[n]??CFG.oscurecer.general??.35;
+const esc=t=>String(t).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const logoHTML=(x,y,w,h,id='')=>CFG.logo
+  ?`<img class="abs logo-img${CFG.logoEnBlanco?' blanco':''}" ${id?`id="${id}"`:''} src="${esc(CFG.logo)}" alt="${esc(CFG.marca)}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">`
+  :`<div class="abs logo-ph" ${id?`id="${id}"`:''} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${Math.round(Math.min(h*.55,w/3))}px">LOGO</div>`;
+{const ph=document.getElementById('lg2');ph.outerHTML=logoHTML(1180,98,675,168,'lg2')}
 
 /* ===== Escala 1920×1080 y lienzos ===== */
 const stage=document.getElementById('stage');
@@ -150,6 +164,10 @@ for(const c of GEN){
   const bgUrl=`assets/s${c.n}-bg.jpg`,tx=`assets/s${c.n}-tx.png`;
   let h='';
   if(c.strips){const w=1920/c.strips;for(let i=0;i<c.strips;i++)h+=`<div class="st" style="left:${i*w}px;width:${w+1}px;background-image:url(${bgUrl});background-position:${-i*w}px 0"></div>`}
+  else if(c.photo){   // slide gris: capa de gráficos (PNG transparente) sobre la foto configurada
+    const f=CFG.fotos[c.n],d=dimOf(c.n);
+    h+=`<div class="bg" style="background-color:#4d4d4d;background-image:url(${c.bgf})${f?`,linear-gradient(rgba(0,0,0,${d}),rgba(0,0,0,${d})),url('${esc(f)}')`:''};background-size:1920px 1080px${f?',cover,cover':''};background-position:center"></div>`;
+  }
   else h+=`<div class="bg" style="background-image:url(${c.base||bgUrl})"></div>`;
   if(c.dg){   // diagrama: círculos, puntos que orbitan y cajas negras de las palabras
     const [cx,cy]=c.dg.c,col=c.dg.col;
@@ -171,7 +189,13 @@ for(const c of GEN){
     const dg=/^[wL]\d:/.test(role);
     h+=`<div class="ln ${dg?'dg':role}" ${dg?`data-r="${role}"`:''} data-s="${size}" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px"><i style="background-image:url(${tx});background-position:${-x}px ${-y}px"></i></div>`;
   }
-  sec.innerHTML=h;c.el=sec;c.urls=[c.base||bgUrl,tx].concat(c.base?[bgUrl]:[]);
+  for(const [x0,y0,x1,y1] of c.logo||[])h+=logoHTML(x0,y0,x1-x0,y1-y0).replace('class="abs ','class="abs ln ');
+  for(const [x,y,w,hh,tpl,fam,wt,size,col,ox,oy,bold,role,maxW] of c.mk||[]){   // líneas con el nombre de la marca (texto vivo)
+    const txt=tpl.replaceAll('{MU}',CFG.marca.toUpperCase()).replaceAll('{M}',CFG.marca);
+    h+=`<div class="ln mk ${role}" data-s="${size}" data-max="${maxW}" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px"><svg width="${w}" height="${hh}"><text x="${ox}" y="${oy}" font-family="${fam==='bebas'?'Bebas Neue':'Montserrat'}" font-weight="${wt}" font-size="${size}" fill="${col}"${bold?` stroke="${col}" stroke-width="${(size*.025).toFixed(2)}"`:''}>${esc(txt)}</text></svg></div>`;
+  }
+  sec.innerHTML=h;c.el=sec;
+  c.urls=(c.photo?[c.bgf].concat(CFG.fotos[c.n]?[CFG.fotos[c.n]]:[]):[c.base||bgUrl]).concat([tx],c.base?[bgUrl]:[],CFG.logo&&c.logo?[CFG.logo]:[]);
   cam.insertBefore(sec,document.getElementById('fx'));
 }
 const slides=[...document.querySelectorAll('.slide')];
@@ -563,6 +587,7 @@ addEventListener('keydown',e=>{
   else if(e.key==='ArrowRight'||e.key==='PageDown')goTo(cur+1);
   else if(e.key==='ArrowLeft'||e.key==='PageUp')goTo(cur-1);
   else if(e.key==='r'||e.key==='R')replay();
+  else if(e.key==='f'||e.key==='F')bFull.click();
 });
 const ctrl=document.getElementById('ctrl');let idle;
 const wake=()=>{ctrl.classList.remove('hide');clearTimeout(idle);idle=setTimeout(()=>ctrl.classList.add('hide'),2600)};
@@ -598,8 +623,16 @@ addEventListener('resize',checkRot);checkRot();
 if(!CAR_SRC)document.querySelectorAll('#s1 .grad-t,#s1 .grad-b').forEach(e=>e.style.display='none');
 const start=()=>{T=newT();introS1(T);if(matchMedia('(prefers-reduced-motion:reduce)').matches)T.progress(1);else T.play();sync();preloadAll()};
 const fontsOk=Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1500))]);
-const fontsReady=Promise.race([new Promise(r=>setTimeout(r,2500)),Promise.all(['400 40px "Bebas Neue"','200 40px Montserrat','italic 200 40px Montserrat','600 40px Montserrat'].map(f=>document.fonts?document.fonts.load(f):0)).catch(()=>0)]);
+const fontsReady=Promise.race([new Promise(r=>setTimeout(r,2500)),Promise.all(['400 40px "Bebas Neue"','200 40px Montserrat','italic 200 40px Montserrat','600 40px Montserrat','300 40px Montserrat','400 40px Montserrat'].map(f=>document.fonts?document.fonts.load(f):0)).catch(()=>0)]);
 const imgOk=CAR_SRC?new Promise(r=>{img.onload=()=>{ready=true;r()};img.onerror=r;img.src=CAR_SRC}):Promise.resolve();
+/* Si el nombre de la marca es largo, achica esa línea lo justo para que no se salga de su caja o columna */
+const fitBrand=()=>{const ctx=document.createElement('canvas').getContext('2d');
+  document.querySelectorAll('.gen .ln.mk').forEach(l=>{const t=l.querySelector('text'),size=+l.dataset.s,max=+l.dataset.max,ox=+t.getAttribute('x');
+    t.setAttribute('font-size',size);
+    ctx.font=`${t.getAttribute('font-weight')} ${size}px "${t.getAttribute('font-family')}"`;
+    const w=ctx.measureText(t.textContent).width;
+    if(ox+w>max)t.setAttribute('font-size',(size*(max-ox)/w).toFixed(2));});};
+fontsReady.then(fitBrand);
 Promise.all([fontsOk,fontsReady,imgOk]).then(start);
 window.__deck={get T(){return T},get cur(){return cur},goTo};
 }

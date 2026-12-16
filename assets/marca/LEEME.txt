@@ -1,0 +1,2 @@
+Pon aquí el logo de la marca (PNG o SVG con fondo transparente)
+y escribe su ruta en assets/config.js, por ejemplo: logo: "assets/marca/logo.png"
